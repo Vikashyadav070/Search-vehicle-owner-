@@ -1,0 +1,25 @@
+# Vehicle owner search program
+
+# Sample database of vehicles (you can add more)
+vehicle_data = {
+    "UP32AB1234": {"owner": "Akash Maurya", "model": "Honda Activa", "year": 2018},
+    "DL10CN4521": {"owner": "Ravi Singh", "model": "Maruti Swift", "year": 2020},
+    "MH12XY7890": {"owner": "Priya Sharma", "model": "Hyundai i20", "year": 2019},
+    "BR06AA4321": {"owner": "Suman Yadav", "model": "Hero Splendor", "year": 2017}
+}
+
+# Function to search vehicle owner
+def search_vehicle_owner(vehicle_number):
+    vehicle_number = vehicle_number.upper().strip()
+    if vehicle_number in vehicle_data:
+        info = vehicle_data[vehicle_number]
+        print(f"✅ Vehicle Found!")
+        print(f"Owner Name : {info['owner']}")
+        print(f"Model      : {info['model']}")
+        print(f"Year       : {info['year']}")
+    else:
+        print("❌ Vehicle not found in the database.")
+
+# Input from user
+num = input("Enter Vehicle Number (e.g., UP32AB1234): ")
+search_vehicle_owner(num)
